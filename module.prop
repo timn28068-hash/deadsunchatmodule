@@ -1,0 +1,6 @@
+id=standoff_zygisk
+name=Standoff Zygisk
+version=v1.0
+versionCode=1
+author=voody
+description=Zygisk internal for Standoff 2
