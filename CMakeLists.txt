@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.10)
+project(standoff_zygisk)
+set(CMAKE_CXX_STANDARD 17)
+add_library(zygisk-standoff SHARED main.cpp)
+target_link_libraries(zygisk-standoff log android)
