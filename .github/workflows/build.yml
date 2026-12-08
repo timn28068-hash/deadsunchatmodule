@@ -26,10 +26,15 @@ jobs:
 
       - name: Package Magisk Module
         run: |
-          mkdir -p module/zygisk
-          cp build/libzygisk-standoff.so module/zygisk/arm64-v8a.so
-          cp module.prop module/
-          cd module
+          # Создаем чистую папку для модуля
+          mkdir -p out_module/zygisk
+          
+          # Копируем собранный .so и module.prop в нужные места
+          cp build/libzygisk-standoff.so out_module/zygisk/arm64-v8a.so
+          cp module.prop out_module/module.prop
+          
+          # Заходим в папку и пакуем файлы так, чтобы они были в корне zip
+          cd out_module
           zip -r ../standoff_zygisk.zip *
 
       - name: Upload Artifact
